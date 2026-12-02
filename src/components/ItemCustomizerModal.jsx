@@ -11,7 +11,7 @@ export default function ItemCustomizerModal({
 }) {
   const isAr = lang === 'ar';
   const isCold = item.categoryId === 'cold_drinks' || item.categoryId === 'cold_coffee' || item.categoryId === 'fresh_juices';
-  const isBeverage = item.categoryId !== 'desserts';
+  const isBeverage = item.categoryId !== 'desserts' && item.categoryId !== 'snacks_and_more';
   const hasSizes = item.categoryId === 'hot_coffee' || item.categoryId === 'tea' || (item.priceSmall != null && item.priceLarge != null);
 
   const [selectedSize, setSelectedSize] = useState(() => {

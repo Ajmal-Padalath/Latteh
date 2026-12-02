@@ -16,6 +16,7 @@ export default function OriginalBoardView({
   const teaItems = MENU_ITEMS.filter(i => i.categoryId === 'tea');
   const desserts = MENU_ITEMS.filter(i => i.categoryId === 'desserts');
   const coldCoffee = MENU_ITEMS.filter(i => i.categoryId === 'cold_coffee');
+  const snacksAndMore = MENU_ITEMS.filter(i => i.categoryId === 'snacks_and_more');
 
   const renderSection = (titleEn, titleAr, items, iconType, heroImg) => {
     const hasSizes = items.some(i => i.priceSmall != null && i.priceLarge != null && i.priceSmall !== i.priceLarge);
@@ -179,6 +180,14 @@ export default function OriginalBoardView({
             desserts, 
             "desserts", 
             "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=300&auto=format&fit=crop&q=80"
+          )}
+
+          {renderSection(
+            "Snacks & More",
+            "سناكات وأكثر",
+            snacksAndMore,
+            "snacks_and_more",
+            null
           )}
         </div>
       </div>

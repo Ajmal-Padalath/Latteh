@@ -86,6 +86,16 @@ export const CATEGORIES = [
     badge: "Fresh Baked",
     image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&auto=format&fit=crop&q=80",
     color: "#9c6644"
+  },
+  {
+    id: "snacks_and_more",
+    nameEn: "Snacks & More",
+    nameAr: "سناكات وأكثر",
+    icon: "Cake",
+    count: 5,
+    badge: "Snacks",
+    image: "/images/snacks-and-more/kinder-bueno.jpg",
+    color: "#b5651d"
   }
 ];
 
@@ -2473,6 +2483,81 @@ export const MENU_ITEMS = [
     descriptionEn: "Delicious chocolate balls for a sweet chocolate treat.",
     descriptionAr: "كرات شوكولاتة لذيذة للاستمتاع بمذاق الشوكولاتة.",
     image: "./desserts/chocolate-balls.jpeg"
+  },
+  {
+    id: "sm-1", 
+    categoryId: "snacks_and_more", 
+    nameEn: "Water", 
+    nameAr: "مياه", 
+    price: 1, 
+    calories: 0,
+    isPopular: false, 
+    isBestSeller: false, 
+    isSignature: false, 
+    tags: ["Water", "Drink"],
+    descriptionEn: "Refreshing bottled drinking water.", 
+    descriptionAr: "مياه شرب معبأة ومنعشة.", 
+    image: "./snacks/water.jpeg"
+  },
+  {
+    id: "sm-2", 
+    categoryId: "snacks_and_more", 
+    nameEn: "Kinder Bueno", 
+    nameAr: "كيندر بوينو", 
+    price: 4, 
+    calories: 244,
+    isPopular: false, 
+    isBestSeller: false, 
+    isSignature: false, 
+    tags: ["Chocolate", "Wafer"],
+    descriptionEn: "Crispy wafer fingers filled with smooth hazelnut cream and covered in milk chocolate.",
+    descriptionAr: "أصابع ويفر مقرمشة محشوة بكريمة البندق الناعمة ومغطاة بشوكولاتة الحليب.", 
+    image: "./snacks/kinder-bueno.jpeg"
+  },
+  {
+    id: "sm-3", 
+    categoryId: "snacks_and_more", 
+    nameEn: "Snickers", 
+    nameAr: "سنيكرز", 
+    price: 3, 
+    calories: 146,
+    isPopular: false, 
+    isBestSeller: false, 
+    isSignature: false, 
+    tags: ["Chocolate", "Caramel", "Peanuts"],
+    descriptionEn: "A delicious chocolate bar filled with peanuts, caramel and nougat, coated in milk chocolate.",
+    descriptionAr: "لوح شوكولاتة لذيذ محشو بالفول السوداني والكراميل والنوجا ومغطى بشوكولاتة الحليب.", 
+    image: "./snacks/snickers.jpeg"
+  },
+  {
+    id: "sm-4", 
+    categoryId: "snacks_and_more", 
+    nameEn: "Bounty", 
+    nameAr: "باونتي", 
+    price: 3, 
+    calories: 139,
+    isPopular: false, 
+    isBestSeller: false, 
+    isSignature: false, 
+    tags: ["Chocolate", "Coconut"],
+    descriptionEn: "Soft and sweet coconut filling covered in smooth milk chocolate.",
+    descriptionAr: "حشوة جوز هند طرية وحلوة مغطاة بشوكولاتة الحليب الناعمة.", 
+    image: "./snacks/bounty.jpeg"
+  },
+  {
+    id: "sm-5", 
+    categoryId: "snacks_and_more", 
+    nameEn: "KitKat", 
+    nameAr: "كيت كات", 
+    price: 2, 
+    calories: 106,
+    isPopular: false, 
+    isBestSeller: false, 
+    isSignature: false, 
+    tags: ["Chocolate", "Wafer"],
+    descriptionEn: "Crispy wafer layers covered with smooth milk chocolate.",
+    descriptionAr: "طبقات ويفر مقرمشة مغطاة بشوكولاتة الحليب الناعمة.", 
+    image: "./snacks/kitkat.jpeg"
   }
 ];
 
