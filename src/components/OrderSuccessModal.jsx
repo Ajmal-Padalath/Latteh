@@ -17,31 +17,6 @@ export default function OrderSuccessModal({
   const [shareMessage, setShareMessage] = useState('');
   const qrRef = useRef(null);
 
-  // Keep the complete order in the QR so any standard QR scanner can show it.
-  const orderQrPayload = JSON.stringify({ type: 'latteh-order', version: 1, ...order });
-  const orderShareText = [
-    `Latteh Leicester order ${order.orderId}`,
-    `Customer: ${order.customerName || 'Counter Customer'}`,
-    `Order type: ${order.orderType || 'Counter Pick-up'}`,
-    `Time: ${order.timestamp}`,
-    '',
-    'Items:',
-    ...order.items.map(item => {
-      const details = [`${item.quantity} x ${item.nameEn || item.nameAr}`];
-      if (item.selectedSize) details.push(`Size: ${item.sizeLabelEn || item.selectedSize}`);
-      if (item.selectedSugar) details.push(`Sugar: ${item.selectedSugar}`);
-      if (item.selectedMilk) details.push(`Milk: ${item.selectedMilk}`);
-      if (item.selectedIce) details.push(`Ice: ${item.selectedIce}`);
-      if (item.selectedAddOns?.length) details.push(`Extras: ${item.selectedAddOns.map(addon => addon.nameEn || addon.nameAr).join(', ')}`);
-      if (item.specialNotes) details.push(`Notes: ${item.specialNotes}`);
-      details.push(`Item total: ${formatPrice(item.totalPrice ?? item.unitPrice * item.quantity, lang)} SAR`);
-      return `- ${details.join(' | ')}`;
-    }),
-    '',
-    `VAT included: ${formatPrice(order.vatAmount, lang)} SAR`,
-    `Total: ${formatPrice(order.total, lang)} SAR`
-  ].join('\n');
-
   useEffect(() => {
     // Launch celebratory confetti burst
     confetti({
@@ -84,37 +59,16 @@ export default function OrderSuccessModal({
 
   const handleSocialShare = async (service) => {
     setShareOpen(false);
-    setShareMessage('');
+    const shareText = `Latteh Leicester order ${order.orderId} - Show this QR code at pickup.`;
     if (service === 'WhatsApp') {
-      try {
-        const blob = await getQrPng();
-        const file = new File([blob], `latteh-order-${order.orderId}-qr.png`, { type: 'image/png' });
-        if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
-          await navigator.share({ title: `Latteh order ${order.orderId}`, text: orderShareText, files: [file] });
-          return;
-        }
-
-        // WhatsApp's web link cannot attach a local image; download the QR and
-        // open a fully detailed message so it can be attached in WhatsApp.
-        const qrUrl = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = qrUrl;
-        link.download = `latteh-order-${order.orderId}-qr.png`;
-        link.click();
-        URL.revokeObjectURL(qrUrl);
-        window.open(`https://wa.me/?text=${encodeURIComponent(`${orderShareText}\n\nQR code downloaded; attach it to this message.`)}`, '_blank', 'noopener,noreferrer');
-        setShareMessage('QR downloaded. Attach it to the WhatsApp message before sending.');
-      } catch {
-        window.open(`https://wa.me/?text=${encodeURIComponent(orderShareText)}`, '_blank', 'noopener,noreferrer');
-        setShareMessage('Could not attach the QR code. The complete order details were added to WhatsApp.');
-      }
+      window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener,noreferrer');
       return;
     }
     try {
       const blob = await getQrPng();
       const file = new File([blob], `latteh-order-${order.orderId}-qr.png`, { type: 'image/png' });
       if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
-        await navigator.share({ title: `Latteh order ${order.orderId}`, text: orderShareText, files: [file] });
+        await navigator.share({ title: `Latteh order ${order.orderId}`, text: shareText, files: [file] });
       } else {
         await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
         setShareMessage(service === 'Instagram'
@@ -194,8 +148,8 @@ export default function OrderSuccessModal({
 
           {/* QR Verification for Barista Screen */}
           <div className="receipt-qr-center">
-            <div ref={qrRef}><QRCodeSVG value={orderQrPayload}
-              size={220}
+            <div ref={qrRef}><QRCodeSVG value={`ORDER:${order.orderId}|NAME:${order.customerName}|TOTAL:${order.total}`}
+              size={110}
               fgColor="#0e3b2e"
             /></div>
             <span className="qr-receipt-hint">
