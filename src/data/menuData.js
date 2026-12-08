@@ -24,7 +24,7 @@ export const CATEGORIES = [
     nameEn: "All Items",
     nameAr: "الكل",
     icon: "Sparkles",
-    count: 145,
+    count: 150,
     color: "#d4af37"
   },
   {
