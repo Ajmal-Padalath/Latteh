@@ -1895,7 +1895,7 @@ export const MENU_ITEMS = [
     tags: ["Cold", "Signature", "Special", "Fruity"],
     descriptionEn: "Our signature Awar Qalb drink, offering a distinctive fruity taste and a refreshing chilled experience.",
     descriptionAr: "مشروب عوار قلب المميز لدينا، يتميز بمذاق فواكه خاص وتجربة منعشة يقدم بارداً.",
-    image: "./juice/awhar-qalb-signature.jpeg"
+    image: "./juice/awar-qalb-signature.jpeg"
   },
   {
     id: "fj-7",
