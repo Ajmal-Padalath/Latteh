@@ -101,7 +101,7 @@ export default function CartDrawer({
     );
     const message = lines.join('\n');
     const encoded = encodeURIComponent(message);
-    window.open(`https://wa.me/${RESTAURANT_INFO.whatsapp}?text=${encoded}`, '_blank');
+    window.open(`https://wa.me/${RESTAURANT_INFO.whatsapp.replace(/\D/g, '')}?text=${encoded}`, '_blank');
   };
 
   const handleDigitalSubmit = () => {

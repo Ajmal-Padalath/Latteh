@@ -270,7 +270,7 @@ export default function QrCodeModal({
               </div>
               <div className="social-share-grid">
                 <a
-                  href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
+                  href={`https://wa.me/966569641298?text=${encodeURIComponent(
                     (isAr ? '☕ تفضل بزيارة قائمة مقهى لاتيه ليستر الرقمية:\n' : '☕ Explore Latteh Leicester Digital Menu:\n') + menuUrl
                   )}`}
                   target="_blank"

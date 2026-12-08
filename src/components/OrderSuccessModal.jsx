@@ -88,24 +88,18 @@ export default function OrderSuccessModal({
     if (service === 'WhatsApp') {
       try {
         const blob = await getQrPng();
-        const file = new File([blob], `latteh-order-${order.orderId}-qr.png`, { type: 'image/png' });
-        if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
-          await navigator.share({ title: `Latteh order ${order.orderId}`, text: orderShareText, files: [file] });
-          return;
-        }
-
         // WhatsApp's web link cannot attach a local image; download the QR and
-        // open a fully detailed message so it can be attached in WhatsApp.
+        // open the detailed message addressed to the restaurant's WhatsApp.
         const qrUrl = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = qrUrl;
         link.download = `latteh-order-${order.orderId}-qr.png`;
         link.click();
         URL.revokeObjectURL(qrUrl);
-        window.open(`https://wa.me/?text=${encodeURIComponent(`${orderShareText}\n\nQR code downloaded; attach it to this message.`)}`, '_blank', 'noopener,noreferrer');
+        window.open(`https://wa.me/966569641298?text=${encodeURIComponent(`${orderShareText}\n\nQR code downloaded; attach it to this message.`)}`, '_blank', 'noopener,noreferrer');
         setShareMessage('QR downloaded. Attach it to the WhatsApp message before sending.');
       } catch {
-        window.open(`https://wa.me/?text=${encodeURIComponent(orderShareText)}`, '_blank', 'noopener,noreferrer');
+        window.open(`https://wa.me/966569641298?text=${encodeURIComponent(orderShareText)}`, '_blank', 'noopener,noreferrer');
         setShareMessage('Could not attach the QR code. The complete order details were added to WhatsApp.');
       }
       return;
