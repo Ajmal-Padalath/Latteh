@@ -263,7 +263,7 @@ export default function QrCodeModal({
           {qrError && <p className="qr-export-error" role="alert">{qrError}</p>}
 
           {/* Social Media Sharing Strip */}
-          {showSocial && (
+          {/* {showSocial && (
             <div className="social-share-section animate-fade-in">
               <div className="social-share-header">
                 <span>{isAr ? "مشاركة سريعة عبر وسائل التواصل:" : "Share via social media:"}</span>
@@ -311,7 +311,7 @@ export default function QrCodeModal({
                 </a>
               </div>
             </div>
-          )}
+          )} */}
         </div>
       </div>
     </div>
