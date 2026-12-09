@@ -307,10 +307,10 @@ export default function CartDrawer({
 
             {/* Action Buttons */}
             <div className="cart-action-buttons">
-              <button className="submit-order-btn" onClick={handleDigitalSubmit}>
+              {/* <button className="submit-order-btn" onClick={handleDigitalSubmit}>
                 <CheckCircle2 size={18} />
                 <span>{isAr ? "تأكيد الطلب واستلام الفاتورة" : "Confirm Order & Get Ticket"}</span>
-              </button>
+              </button> */}
 
               <button className="whatsapp-order-btn" onClick={handleWhatsAppOrder}>
                 <Send size={16} />
