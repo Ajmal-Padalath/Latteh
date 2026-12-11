@@ -12,7 +12,15 @@ export default function ItemCustomizerModal({
   const isAr = lang === 'ar';
   const isCold = item.categoryId === 'cold_drinks' || item.categoryId === 'cold_coffee' || item.categoryId === 'fresh_juices';
   const isBeverage = item.categoryId !== 'desserts' && item.categoryId !== 'snacks_and_more';
-  const hasSizes = item.categoryId === 'hot_coffee' || item.categoryId === 'tea' || (item.priceSmall != null && item.priceLarge != null);
+  const isHotCoffee = item.categoryId === 'hot_coffee';
+  const hotCoffeeNoOptions = new Set(['Single Espresso', 'Double Espresso', 'Triple Espresso']);
+  const hotCoffeeNoSugar = new Set(['Americano', 'Arabic Coffee', 'Coffee of the Day', 'V60 Drip Coffee']);
+  const hotCoffeeNoMilk = new Set(['Coffee of the Day', 'Americano', 'Single Espresso', 'Double Espresso', 'Triple Espresso', 'Ginger Milk']);
+  const hotCoffeeNoAddOns = new Set(['Americano', 'Arabic Coffee', 'Coffee of the Day', 'V60 Drip Coffee', 'Sahlab', 'Ginger Milk']);
+  const hasSizes = (isHotCoffee && !hotCoffeeNoOptions.has(item.nameEn)) || (!isHotCoffee && (item.categoryId === 'tea' || (item.priceSmall != null && item.priceLarge != null)));
+  const showSugar = isBeverage && (!isHotCoffee || !hotCoffeeNoSugar.has(item.nameEn));
+  const showMilk = isBeverage && item.categoryId !== 'cold_drinks' && (!isHotCoffee || !hotCoffeeNoMilk.has(item.nameEn));
+  const showAddOns = isBeverage && (!isHotCoffee || !hotCoffeeNoAddOns.has(item.nameEn));
 
   const [selectedSize, setSelectedSize] = useState(() => {
     if (item.defaultSelectedSize) return item.defaultSelectedSize;
@@ -55,8 +63,8 @@ export default function ItemCustomizerModal({
   };
 
   // Calculate total price
-  const milkObj = CUSTOMIZATION_OPTIONS.milk.find(m => m.id === selectedMilk);
-  const milkExtra = (isBeverage && milkObj) ? milkObj.price : 0;
+  const milkObj = showMilk ? CUSTOMIZATION_OPTIONS.milk.find(m => m.id === selectedMilk) : null;
+  const milkExtra = milkObj ? milkObj.price : 0;
   const addOnsExtra = selectedAddOns.reduce((sum, a) => sum + a.price, 0);
   const unitPrice = currentBasePrice + milkExtra + addOnsExtra;
   const totalPrice = unitPrice * quantity;
@@ -73,8 +81,8 @@ export default function ItemCustomizerModal({
       sizeLabelEn,
       basePrice: currentBasePrice,
       quantity,
-      selectedSugar: isBeverage ? selectedSugar : null,
-      selectedMilk: isBeverage ? selectedMilk : null,
+      selectedSugar: showSugar ? selectedSugar : null,
+      selectedMilk: showMilk ? selectedMilk : null,
       selectedIce: isCold ? selectedIce : null,
       selectedAddOns,
       specialNotes,
@@ -172,7 +180,7 @@ export default function ItemCustomizerModal({
           )}
 
           {/* Beverage Sugar Level Customizer */}
-          {isBeverage && (
+          {showSugar && (
             <div className="option-section">
               <label className="section-title">
                 <Droplets size={15} className="text-gold" />
@@ -194,7 +202,7 @@ export default function ItemCustomizerModal({
           )}
 
           {/* Milk Options for Coffee/Beverages */}
-          {isBeverage && item.categoryId !== 'cold_drinks' && (
+          {showMilk && (
             <div className="option-section">
               <label className="section-title">
                 <Coffee size={15} className="text-gold" />
@@ -241,7 +249,7 @@ export default function ItemCustomizerModal({
           )}
 
           {/* Optional Add-ons */}
-          {isBeverage && (
+          {showAddOns && (
             <div className="option-section">
               <label className="section-title">
                 <Plus size={15} className="text-gold" />

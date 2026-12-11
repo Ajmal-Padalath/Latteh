@@ -2587,6 +2587,7 @@ export const CUSTOMIZATION_OPTIONS = {
     { id: "extra_shot", nameEn: "Extra Espresso Shot", nameAr: "شوط إسبريسو إضافي", price: 3 },
     { id: "whipped_cream", nameEn: "Whipped Cream", nameAr: "كريمة مخفوقة", price: 2 },
     { id: "caramel_drizzle", nameEn: "Caramel Drizzle", nameAr: "صوص كراميل إضافي", price: 2 },
-    { id: "vanilla_syrup", nameEn: "Vanilla Syrup", nameAr: "سيروب فانيليا", price: 2 }
+    { id: "vanilla_syrup", nameEn: "Vanilla Syrup", nameAr: "سيروب فانيليا", price: 2 },
+    { id: "hazelnut_syrup", nameEn: "Hazelnut Syrup", nameAr: "سيروب بندق", price: 2 }
   ]
 };

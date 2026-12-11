@@ -60,7 +60,7 @@ export default function CartDrawer({
       const milk = optionLabel(CUSTOMIZATION_OPTIONS.milk, item.selectedMilk);
       const ice = optionLabel(CUSTOMIZATION_OPTIONS.ice, item.selectedIce);
       if (sugar) lines.push(`السكر | Sugar: ${sugar.nameAr} - ${sugar.nameEn}`);
-      if (milk && item.selectedMilk !== 'full') lines.push(`الحليب | Milk: ${milk.nameAr} - ${milk.nameEn}`);
+      if (milk) lines.push(`الحليب | Milk: ${milk.nameAr} - ${milk.nameEn}`);
       if (ice) lines.push(`الثلج | Ice: ${ice.nameAr} - ${ice.nameEn}`);
       if (item.selectedAddOns?.length) {
         lines.push('الإضافات | Extras:');
@@ -224,7 +224,7 @@ export default function CartDrawer({
                       {item.selectedSugar && (
                         <span className="tag-spec">{item.selectedSugar}</span>
                       )}
-                      {item.selectedMilk && item.selectedMilk !== 'full' && (
+                      {item.selectedMilk && (
                         <span className="tag-spec">{item.selectedMilk}</span>
                       )}
                       {item.selectedIce && (
