@@ -15,8 +15,8 @@ export default function ItemCustomizerModal({
   const isHotCoffee = item.categoryId === 'hot_coffee';
   const hotCoffeeNoOptions = new Set(['Single Espresso', 'Double Espresso', 'Triple Espresso']);
   const hotCoffeeNoSugar = new Set(['Americano', 'Arabic Coffee', 'Coffee of the Day', 'V60 Drip Coffee']);
-  const hotCoffeeNoMilk = new Set(['Coffee of the Day', 'Americano', 'Single Espresso', 'Double Espresso', 'Triple Espresso', 'Ginger Milk']);
-  const hotCoffeeNoAddOns = new Set(['Americano', 'Arabic Coffee', 'Coffee of the Day', 'V60 Drip Coffee', 'Sahlab', 'Ginger Milk']);
+  const hotCoffeeNoMilk = new Set(['Coffee of the Day', 'Americano', 'Single Espresso', 'Double Espresso', 'Triple Espresso', 'Ginger Milk', 'V60 Drip Coffee', 'Al Ameed Turkish Coffee', 'Arabic Coffee', "Barn's Turkish Coffee"]);
+  const hotCoffeeNoAddOns = new Set(['Americano', 'Arabic Coffee', 'Coffee of the Day', 'V60 Drip Coffee', 'Sahlab', 'Ginger Milk', 'Al Ameed Turkish Coffee', "Barn's Turkish Coffee", 'Nescafe', 'Single Espresso', 'Double Espresso', 'Triple Espresso']);
   const hasSizes = (isHotCoffee && !hotCoffeeNoOptions.has(item.nameEn)) || (!isHotCoffee && (item.categoryId === 'tea' || (item.priceSmall != null && item.priceLarge != null)));
   const showSugar = isBeverage && (!isHotCoffee || !hotCoffeeNoSugar.has(item.nameEn));
   const showMilk = isBeverage && item.categoryId !== 'cold_drinks' && (!isHotCoffee || !hotCoffeeNoMilk.has(item.nameEn));
