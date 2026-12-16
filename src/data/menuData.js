@@ -2589,5 +2589,11 @@ export const CUSTOMIZATION_OPTIONS = {
     { id: "caramel_drizzle", nameEn: "Caramel Drizzle", nameAr: "صوص كراميل إضافي", price: 2 },
     { id: "vanilla_syrup", nameEn: "Vanilla Syrup", nameAr: "سيروب فانيليا", price: 2 },
     { id: "hazelnut_syrup", nameEn: "Hazelnut Syrup", nameAr: "سيروب بندق", price: 2 }
+  ],
+  teaAddOns: [
+    { id: "extra_tea_bag", nameEn: "Extra Tea Bag", nameAr: "كيس شاي إضافي", price: 1 },
+    { id: "honey", nameEn: "Honey", nameAr: "عسل", price: 2 },
+    { id: "condensed_milk", nameEn: "Condensed Milk", nameAr: "حليب مكثف", price: 1 },
+    { id: "extra_mint", nameEn: "Extra Mint", nameAr: "نعناع إضافي", price: 0 }
   ]
 };
