@@ -19,20 +19,32 @@ export default function ItemCustomizerModal({
   const hotCoffeeNoAddOns = new Set(['Americano', 'Arabic Coffee', 'Coffee of the Day', 'V60 Drip Coffee', 'Sahlab', 'Ginger Milk', 'Al Ameed Turkish Coffee', "Barn's Turkish Coffee", 'Nescafe', 'Single Espresso', 'Double Espresso', 'Triple Espresso']);
   const coldCoffeeNoOptions = new Set(['Iced Americano', 'Iced Coffee of the Day', 'Iced V60 Drip Coffee', 'Iced Alfredo']);
   const coldCoffeeNoAddOns = new Set([...coldCoffeeNoOptions, 'Iced Turkish Coffee']);
+  const coldDrinkSugarItems = new Set(['Hibiscus Juice', 'Iced Tea Peach', 'Iced Tea Berry', 'Iced Tea Strawberry', 'Iced Tea Passion Fruit', 'Mixed Fruit Iced Tea']);
+  const coldDrinkAddOnItems = new Set([
+    'Hibiscus Juice', 'Blue Lagoon',
+    'Strawberry Mojito', 'Blueberry Mojito', 'Raspberry Mojito', 'Blackberry Mojito', 'Watermelon Mojito',
+    'Strawberry Lemonade', 'Blueberry Lemonade', 'Raspberry Lemonade', 'Watermelon Lemonade', 'Passion Fruit Lemonade'
+  ]);
   const teaMilkRequired = new Set(['Karak Tea', 'Milk Tea', 'Mint Tea', 'Ginger Tea', 'Cinnamon Tea']);
   const teaNoExtraBagPrice = new Set(['Tea', 'Milk Tea', 'Mint Tea']);
   const hasSizes = (isHotCoffee && !hotCoffeeNoOptions.has(item.nameEn)) || (!isHotCoffee && (item.categoryId === 'tea' || (item.priceSmall != null && item.priceLarge != null)));
-  const showSugar = isBeverage && (item.categoryId === 'cold_coffee'
+  const showSugar = isBeverage && (item.categoryId === 'cold_drinks'
+    ? coldDrinkSugarItems.has(item.nameEn)
+    : item.categoryId === 'cold_coffee'
     ? !coldCoffeeNoOptions.has(item.nameEn)
     : item.categoryId === 'tea' ? item.nameEn !== 'Arabic Coffee Dallah' : (!isHotCoffee || !hotCoffeeNoSugar.has(item.nameEn)));
   const showMilk = isBeverage && item.categoryId !== 'cold_drinks' && (item.categoryId === 'cold_coffee'
     ? !coldCoffeeNoOptions.has(item.nameEn)
     : item.categoryId === 'tea' ? teaMilkRequired.has(item.nameEn) : (!isHotCoffee || !hotCoffeeNoMilk.has(item.nameEn)));
-  const showAddOns = isBeverage && (item.categoryId === 'cold_coffee'
+  const showAddOns = isBeverage && (item.categoryId === 'cold_drinks'
+    ? coldDrinkAddOnItems.has(item.nameEn)
+    : item.categoryId === 'cold_coffee'
     ? !coldCoffeeNoAddOns.has(item.nameEn)
     : (!isHotCoffee || !hotCoffeeNoAddOns.has(item.nameEn)));
-  const addOnOptions = item.categoryId === 'cold_coffee'
-    ? CUSTOMIZATION_OPTIONS.coldCoffeeAddOns
+  const addOnOptions = item.categoryId === 'cold_drinks'
+    ? CUSTOMIZATION_OPTIONS.coldDrinkAddOns
+    : item.categoryId === 'cold_coffee'
+      ? CUSTOMIZATION_OPTIONS.coldCoffeeAddOns
     : item.categoryId === 'tea'
     ? CUSTOMIZATION_OPTIONS.teaAddOns.map(addon => addon.id === 'extra_tea_bag' && teaNoExtraBagPrice.has(item.nameEn) ? { ...addon, price: 0 } : addon)
     : CUSTOMIZATION_OPTIONS.addOns;

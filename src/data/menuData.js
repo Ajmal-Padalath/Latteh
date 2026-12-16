@@ -2603,5 +2603,12 @@ export const CUSTOMIZATION_OPTIONS = {
     { id: "condensed_milk", nameEn: "Condensed Milk", nameAr: "حليب مكثف", price: 2 },
     { id: "ice_cream", nameEn: "Ice Cream Scoop", nameAr: "مغرفة آيس كريم", price: 2 },
     { id: "marshmallows", nameEn: "Marshmallows", nameAr: "مارشميلو", price: 2 }
+  ],
+  coldDrinkAddOns: [
+    { id: "no_mint", nameEn: "No Mint", nameAr: "بدون نعناع", price: 0 },
+    { id: "no_lemon", nameEn: "No Lemon", nameAr: "بدون ليمون", price: 0 },
+    { id: "no_mint_lemon", nameEn: "No Mint & No Lemon", nameAr: "بدون نعناع وبدون ليمون", price: 0 },
+    { id: "extra_mint", nameEn: "Extra Mint Leaves", nameAr: "أوراق نعناع إضافية", price: 0 },
+    { id: "extra_lemon", nameEn: "Extra Lemon Slice", nameAr: "شريحة ليمون إضافية", price: 0 }
   ]
 };
