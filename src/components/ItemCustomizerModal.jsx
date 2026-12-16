@@ -17,13 +17,23 @@ export default function ItemCustomizerModal({
   const hotCoffeeNoSugar = new Set(['Americano', 'Arabic Coffee', 'Coffee of the Day', 'V60 Drip Coffee']);
   const hotCoffeeNoMilk = new Set(['Coffee of the Day', 'Americano', 'Single Espresso', 'Double Espresso', 'Triple Espresso', 'Ginger Milk', 'V60 Drip Coffee', 'Al Ameed Turkish Coffee', 'Arabic Coffee', "Barn's Turkish Coffee"]);
   const hotCoffeeNoAddOns = new Set(['Americano', 'Arabic Coffee', 'Coffee of the Day', 'V60 Drip Coffee', 'Sahlab', 'Ginger Milk', 'Al Ameed Turkish Coffee', "Barn's Turkish Coffee", 'Nescafe', 'Single Espresso', 'Double Espresso', 'Triple Espresso']);
+  const coldCoffeeNoOptions = new Set(['Iced Americano', 'Iced Coffee of the Day', 'Iced V60 Drip Coffee', 'Iced Alfredo']);
+  const coldCoffeeNoAddOns = new Set([...coldCoffeeNoOptions, 'Iced Turkish Coffee']);
   const teaMilkRequired = new Set(['Karak Tea', 'Milk Tea', 'Mint Tea', 'Ginger Tea', 'Cinnamon Tea']);
   const teaNoExtraBagPrice = new Set(['Tea', 'Milk Tea', 'Mint Tea']);
   const hasSizes = (isHotCoffee && !hotCoffeeNoOptions.has(item.nameEn)) || (!isHotCoffee && (item.categoryId === 'tea' || (item.priceSmall != null && item.priceLarge != null)));
-  const showSugar = isBeverage && (item.categoryId === 'tea' ? item.nameEn !== 'Arabic Coffee Dallah' : (!isHotCoffee || !hotCoffeeNoSugar.has(item.nameEn)));
-  const showMilk = isBeverage && item.categoryId !== 'cold_drinks' && (item.categoryId === 'tea' ? teaMilkRequired.has(item.nameEn) : (!isHotCoffee || !hotCoffeeNoMilk.has(item.nameEn)));
-  const showAddOns = isBeverage && (!isHotCoffee || !hotCoffeeNoAddOns.has(item.nameEn));
-  const addOnOptions = item.categoryId === 'tea'
+  const showSugar = isBeverage && (item.categoryId === 'cold_coffee'
+    ? !coldCoffeeNoOptions.has(item.nameEn)
+    : item.categoryId === 'tea' ? item.nameEn !== 'Arabic Coffee Dallah' : (!isHotCoffee || !hotCoffeeNoSugar.has(item.nameEn)));
+  const showMilk = isBeverage && item.categoryId !== 'cold_drinks' && (item.categoryId === 'cold_coffee'
+    ? !coldCoffeeNoOptions.has(item.nameEn)
+    : item.categoryId === 'tea' ? teaMilkRequired.has(item.nameEn) : (!isHotCoffee || !hotCoffeeNoMilk.has(item.nameEn)));
+  const showAddOns = isBeverage && (item.categoryId === 'cold_coffee'
+    ? !coldCoffeeNoAddOns.has(item.nameEn)
+    : (!isHotCoffee || !hotCoffeeNoAddOns.has(item.nameEn)));
+  const addOnOptions = item.categoryId === 'cold_coffee'
+    ? CUSTOMIZATION_OPTIONS.coldCoffeeAddOns
+    : item.categoryId === 'tea'
     ? CUSTOMIZATION_OPTIONS.teaAddOns.map(addon => addon.id === 'extra_tea_bag' && teaNoExtraBagPrice.has(item.nameEn) ? { ...addon, price: 0 } : addon)
     : CUSTOMIZATION_OPTIONS.addOns;
 
@@ -258,7 +268,7 @@ export default function ItemCustomizerModal({
             <div className="option-section">
               <label className="section-title">
                 <Plus size={15} className="text-gold" />
-                <span>{isAr ? "إضافات اختيارية" : "Optional Add-ons"}</span>
+                <span>{item.categoryId === 'cold_coffee' ? (isAr ? "الإضافات" : "Add-ons") : (isAr ? "إضافات اختيارية" : "Optional Add-ons")}</span>
               </label>
               <div className="addons-stack">
                 {addOnOptions.map((addon) => {

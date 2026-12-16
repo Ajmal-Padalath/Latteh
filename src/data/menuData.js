@@ -2579,9 +2579,10 @@ export const CUSTOMIZATION_OPTIONS = {
     { id: "almond", nameEn: "Almond Milk", nameAr: "حليب اللوز", price: 3 }
   ],
   ice: [
-    { id: "regular", nameEn: "Regular Ice", nameAr: "ثلج عادي", price: 0 },
+    { id: "regular", nameEn: "Normal Ice", nameAr: "ثلج عادي", price: 0 },
     { id: "less", nameEn: "Less Ice", nameAr: "ثلج خفيف", price: 0 },
-    { id: "extra", nameEn: "Extra Ice", nameAr: "ثلج زيادة", price: 0 }
+    { id: "extra", nameEn: "Extra Ice", nameAr: "ثلج زيادة", price: 0 },
+    { id: "none", nameEn: "No Ice", nameAr: "بدون ثلج", price: 0 }
   ],
   addOns: [
     { id: "extra_shot", nameEn: "Extra Espresso Shot", nameAr: "شوط إسبريسو إضافي", price: 3 },
@@ -2595,5 +2596,12 @@ export const CUSTOMIZATION_OPTIONS = {
     { id: "honey", nameEn: "Honey", nameAr: "عسل", price: 2 },
     { id: "condensed_milk", nameEn: "Condensed Milk", nameAr: "حليب مكثف", price: 1 },
     { id: "extra_mint", nameEn: "Extra Mint", nameAr: "نعناع إضافي", price: 0 }
+  ],
+  coldCoffeeAddOns: [
+    { id: "extra_shot", nameEn: "Extra Espresso Shot", nameAr: "شوط إسبريسو إضافي", price: 3 },
+    { id: "whipped_cream", nameEn: "Whipped Cream", nameAr: "كريمة مخفوقة", price: 2 },
+    { id: "condensed_milk", nameEn: "Condensed Milk", nameAr: "حليب مكثف", price: 2 },
+    { id: "ice_cream", nameEn: "Ice Cream Scoop", nameAr: "مغرفة آيس كريم", price: 2 },
+    { id: "marshmallows", nameEn: "Marshmallows", nameAr: "مارشميلو", price: 2 }
   ]
 };
