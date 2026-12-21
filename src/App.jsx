@@ -155,6 +155,7 @@ export default function App() {
 
       // 3. Filter Tag match
       if (filterTag === 'popular' && !item.isPopular) return false;
+      if (filterTag === 'signature' && !item.isSignature) return false;
       if (filterTag === 'cold' && item.categoryId !== 'cold_drinks' && item.categoryId !== 'cold_coffee' && item.categoryId !== 'fresh_juices') return false;
       if (filterTag === 'hot' && item.categoryId !== 'hot_coffee' && item.categoryId !== 'tea') return false;
       if (filterTag === 'sweet' && item.categoryId !== 'desserts') return false;

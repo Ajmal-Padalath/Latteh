@@ -1,5 +1,5 @@
 import React from 'react';
-import { Search, X, SlidersHorizontal, Flame, Snowflake, Coffee, CakeSlice } from 'lucide-react';
+import { Search, X, SlidersHorizontal, Flame, Snowflake, Coffee, CakeSlice, Sparkles } from 'lucide-react';
 
 export default function SearchBar({
   searchQuery,
@@ -14,6 +14,7 @@ export default function SearchBar({
   const filterOptions = [
     { id: 'all', labelAr: 'الكل', labelEn: 'All', icon: null },
     { id: 'popular', labelAr: '🔥 الأكثر طلباً', labelEn: '🔥 Bestsellers', icon: Flame },
+    { id: 'signature', labelAr: '\u0627\u0644\u062a\u0648\u0642\u064a\u0639\u064a\u0629', labelEn: '\u2728 Signature', icon: Sparkles },
     { id: 'cold', labelAr: '❄️ مثلج ومنعش', labelEn: '❄️ Cold & Iced', icon: Snowflake },
     { id: 'hot', labelAr: '☕ مشروبات ساخنة', labelEn: '☕ Hot Drinks', icon: Coffee },
     { id: 'sweet', labelAr: '🍰 حلى ومخبوزات', labelEn: '🍰 Desserts', icon: CakeSlice }
