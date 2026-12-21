@@ -2591,6 +2591,12 @@ export const CUSTOMIZATION_OPTIONS = {
     { id: "vanilla_syrup", nameEn: "Vanilla Syrup", nameAr: "سيروب فانيليا", price: 2 },
     { id: "hazelnut_syrup", nameEn: "Hazelnut Syrup", nameAr: "سيروب بندق", price: 2 }
   ],
+  dessertAddOns: [
+    { id: "extra_ice_cream", nameEn: "Extra Ice Cream Scoop", nameAr: "كرة آيس كريم إضافية", price: 2 },
+    { id: "nutella_sauce", nameEn: "Nutella Sauce", nameAr: "صوص نوتيلا", price: 2 },
+    { id: "pistachio_sauce", nameEn: "Pistachio Sauce", nameAr: "صوص فستق", price: 2 },
+    { id: "kinder_sauce", nameEn: "Kinder Sauce", nameAr: "صوص كيندر", price: 2 }
+  ],
   teaAddOns: [
     { id: "extra_tea_bag", nameEn: "Extra Tea Bag", nameAr: "كيس شاي إضافي", price: 1 },
     { id: "honey", nameEn: "Honey", nameAr: "عسل", price: 2 },
